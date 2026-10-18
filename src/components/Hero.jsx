@@ -1,138 +1,72 @@
-import { useRef } from 'react'
-import { motion, useScroll, useTransform } from 'framer-motion'
+import { SITE, wa } from '../data/site'
+import Quote from './Quote'
+import { IconPhone, IconStar, IconCheck, IconWhatsApp } from './Icons'
+
+const proofs = ['Intervention sous 48h', 'On vient chez vous', 'Paiement après le travail']
 
 export default function Hero() {
-  const ref    = useRef(null)
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] })
-  const opacity = useTransform(scrollYProgress, [0, 0.55], [1, 0])
-  const scale   = useTransform(scrollYProgress, [0, 0.55], [1, 1.07])
-  const yText   = useTransform(scrollYProgress, [0, 0.55], [0, -50])
-
   return (
-    <section ref={ref} className="relative w-full h-screen min-h-[680px] overflow-hidden flex items-center">
-
-      {/* Vidéo de fond */}
-      <motion.div style={{ scale }} className="absolute inset-0 z-0">
+    <section className="relative w-full overflow-hidden pt-24 pb-14 sm:pt-28 lg:pt-36 lg:pb-24">
+      <div className="absolute inset-0 z-0">
         <video
-          src="/medias/aebe32ca-65d1-4dca-8315-35bf702bac82.mp4"
-          autoPlay
-          muted
-          loop
-          playsInline
-          preload="auto"
+          src="/medias/opt/hero.mp4" poster="/medias/opt/hero.jpg"
+          autoPlay muted loop playsInline preload="metadata" aria-hidden="true"
           className="w-full h-full object-cover"
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-black via-black/80 to-black/30" />
-        <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-black/50" />
-      </motion.div>
+        <div className="absolute inset-0 bg-black/65 lg:bg-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-r from-black via-black/90 to-black/50" />
+        <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-black/70" />
+        <div className="absolute -left-40 top-1/3 w-[600px] h-[600px] rounded-full bg-blue/10 blur-[120px]" />
+      </div>
 
-      {/* Grille subtile */}
-      <div
-        className="absolute inset-0 z-0 opacity-20"
-        style={{
-          backgroundImage:
-            'linear-gradient(rgba(30,144,255,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(30,144,255,0.05) 1px, transparent 1px)',
-          backgroundSize: '56px 56px',
-        }}
-      />
-
-      {/* Contenu */}
-      <motion.div
-        style={{ opacity, y: yText }}
-        className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 w-full"
-      >
-        <div className="max-w-xl">
-
-          <motion.div
-            initial={{ opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            className="inline-flex items-center gap-2 mb-7"
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 grid lg:grid-cols-[1.15fr_0.85fr] gap-8 lg:gap-16 items-center">
+        <div>
+          <a
+            href={SITE.googleMaps} target="_blank" rel="noopener noreferrer"
+            className="inline-flex items-center gap-2.5 mb-5 sm:mb-7 pl-3 pr-4 min-h-[44px] rounded-full bg-white/[0.07] border border-white/15 text-sm hover:bg-white/10 transition-colors"
           >
-            <span className="w-1.5 h-1.5 rounded-full bg-blue" />
-            <span className="text-white/50 text-xs font-medium tracking-widest uppercase">
-              Île-de-France · À domicile
-            </span>
-          </motion.div>
+            <span className="flex gap-0.5 text-yellow-400">{Array.from({ length: 5 }).map((_, i) => <IconStar key={i} className="w-4 h-4" />)}</span>
+            <span className="font-semibold">4,9/5</span>
+            <span className="text-ink-mute">sur Google</span>
+          </a>
 
-          <motion.h1
-            initial={{ opacity: 0, y: 28 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.32 }}
-            className="text-5xl sm:text-6xl lg:text-[68px] font-black leading-[1.03] tracking-tight mb-7"
-          >
-            Votre intérieur,
+          <h1 className="font-display text-[2.5rem] sm:text-6xl xl:text-[5.25rem] font-extrabold leading-[1.04] mb-5 sm:mb-7">
+            Votre intérieur
             <br />
-            <span className="text-blue">nettoyé</span> comme
+            <span className="text-blue-light">comme neuf.</span>
             <br />
-            au premier jour.
-          </motion.h1>
+            <span className="text-white/90 text-[0.62em] font-bold">Chez vous, à Courbevoie.</span>
+          </h1>
 
-          <motion.p
-            initial={{ opacity: 0, y: 28 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.46 }}
-            className="text-white/50 text-[17px] leading-relaxed mb-10 max-w-md"
-          >
-            Nettoyage intérieur auto, canapé et matelas par injection-extraction.
-            On se déplace chez vous avec tout le matériel.
-          </motion.p>
+          <p className="text-ink-soft text-[17px] sm:text-xl leading-relaxed mb-6 sm:mb-8 max-w-xl">
+            Nettoyage <strong className="text-white">auto, canapé et matelas</strong> à domicile par injection-extraction.
+            Taches, odeurs et acariens disparaissent. À partir de <strong className="text-white">30€</strong>.
+          </p>
 
-          <motion.div
-            initial={{ opacity: 0, y: 28 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.58 }}
-            className="flex flex-col sm:flex-row gap-3"
-          >
-            <a
-              href="https://calendly.com/contact-klinstudio-fr"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 bg-blue hover:bg-blue-light text-white font-semibold text-[15px] rounded-xl transition-all duration-200 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-blue/30"
-            >
-              Prendre rendez-vous
+          <div className="lg:hidden flex flex-col sm:flex-row gap-3 mb-6">
+            <a href={wa('Bonjour Klin Studio, je souhaite un nettoyage à domicile. Quelles sont vos disponibilités ?')} target="_blank" rel="noopener noreferrer" className="btn !min-h-[56px] text-base bg-[#25D366] text-black hover:bg-[#2fe474] sm:flex-1">
+              <IconWhatsApp className="w-6 h-6" /> Devis gratuit sur WhatsApp
             </a>
-            <a
-              href="tel:0756852758"
-              className="inline-flex items-center justify-center gap-2 px-7 py-3.5 glass hover:bg-white/5 text-white/70 hover:text-white font-medium text-[15px] rounded-xl transition-all duration-200"
-            >
-              07 56 85 27 58
+            <a href={SITE.phoneHref} className="btn btn-ghost !min-h-[56px] text-base sm:flex-1">
+              <IconPhone className="w-5 h-5 text-blue-light" /> Appeler
             </a>
-          </motion.div>
+          </div>
 
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.7, delay: 0.85 }}
-            className="flex gap-10 mt-14 pt-8 border-t border-white/8"
-          >
-            {[
-              { value: 'Dès 30€',     label: 'Pour un tapis' },
-              { value: 'Dès 50€',     label: 'Pour une voiture' },
-              { value: 'À domicile',  label: 'On se déplace' },
-            ].map((s) => (
-              <div key={s.label}>
-                <div className="text-xl font-bold text-white leading-none">{s.value}</div>
-                <div className="text-xs text-white/30 mt-1">{s.label}</div>
-              </div>
+          <ul className="flex flex-col sm:flex-row sm:flex-wrap gap-x-6 gap-y-2 lg:mb-8">
+            {proofs.map((t) => (
+              <li key={t} className="flex items-center gap-2 text-[15px] text-ink-soft">
+                <IconCheck className="w-5 h-5 text-good flex-shrink-0" /> {t}
+              </li>
             ))}
-          </motion.div>
-        </div>
-      </motion.div>
+          </ul>
 
-      {/* Scroll indicator */}
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 1.4 }}
-        className="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-2"
-      >
-        <motion.div
-          animate={{ y: [0, 6, 0] }}
-          transition={{ duration: 1.6, repeat: Infinity }}
-          className="w-px h-10 bg-gradient-to-b from-white/25 to-transparent"
-        />
-      </motion.div>
+          <a href={SITE.phoneHref} className="hidden lg:inline-flex items-center gap-2 font-semibold text-ink-soft hover:text-white transition-colors min-h-[44px]">
+            <IconPhone className="w-5 h-5 text-blue-light" /> Préférez-vous appeler ? {SITE.phone}
+          </a>
+        </div>
+
+        <Quote wide />
+      </div>
     </section>
   )
 }

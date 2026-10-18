@@ -1,74 +1,101 @@
 import { useEffect } from 'react'
 
+const BASE = 'https://www.klinstudio.fr'
+const DEFAULT_IMAGE = `${BASE}/medias/Logo%20Klin%20studio.png`
+
+function setMeta(attr, key, content) {
+  let tag = document.querySelector(`meta[${attr}="${key}"]`)
+  if (!tag) {
+    tag = document.createElement('meta')
+    tag.setAttribute(attr, key)
+    document.head.appendChild(tag)
+  }
+  tag.setAttribute('content', content)
+}
+
 /**
- * Hook utilitaire pour gérer dynamiquement les balises SEO.
- * @param {object} params
- * @param {string} params.title        — Titre de la page (sans le suffixe de marque)
- * @param {string} params.description  — Meta description (max ~160 car.)
- * @param {string} [params.canonical]  — URL canonique complète
+ * Gère les balises SEO d'une page.
+ * @param {string}  title        Titre complet (la marque est à inclure dans la chaîne)
+ * @param {string}  description  Meta description (~155 car.)
+ * @param {string}  canonical    URL canonique absolue
+ * @param {boolean} [noindex]    Page à ne pas indexer (404…)
+ * @param {object|object[]} [jsonLd]  Données structurées propres à la page
  */
-export function useSEO({ title, description, canonical }) {
+export function useSEO({ title, description, canonical, noindex = false, jsonLd }) {
+  const ldKey = jsonLd ? JSON.stringify(jsonLd) : ''
+
   useEffect(() => {
-    // Titre
-    const fullTitle = title
-      ? `${title} · Klin Studio`
-      : 'Klin Studio · Nettoyage Auto & Textile en Île-de-France'
+    const fullTitle = title || 'Klin Studio · Nettoyage auto, canapé & matelas à domicile'
     document.title = fullTitle
 
-    // Meta description
-    let metaDesc = document.querySelector('meta[name="description"]')
-    if (!metaDesc) {
-      metaDesc = document.createElement('meta')
-      metaDesc.setAttribute('name', 'description')
-      document.head.appendChild(metaDesc)
-    }
-    metaDesc.setAttribute('content', description || '')
+    setMeta('name', 'description', description || '')
+    setMeta('name', 'robots', noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large')
 
-    // Canonical
-    let linkCanonical = document.querySelector('link[rel="canonical"]')
+    let link = document.querySelector('link[rel="canonical"]')
     if (canonical) {
-      if (!linkCanonical) {
-        linkCanonical = document.createElement('link')
-        linkCanonical.setAttribute('rel', 'canonical')
-        document.head.appendChild(linkCanonical)
+      if (!link) {
+        link = document.createElement('link')
+        link.setAttribute('rel', 'canonical')
+        document.head.appendChild(link)
       }
-      linkCanonical.setAttribute('href', canonical)
+      link.setAttribute('href', canonical)
     }
 
-    // Open Graph
-    const ogMetas = {
-      'og:title':       fullTitle,
-      'og:description': description || '',
-      'og:type':        'website',
-      'og:image':       '/medias/Logo Klin studio.png',
-      'og:locale':      'fr_FR',
-    }
-    if (canonical) ogMetas['og:url'] = canonical
+    setMeta('property', 'og:title', fullTitle)
+    setMeta('property', 'og:description', description || '')
+    setMeta('property', 'og:type', 'website')
+    setMeta('property', 'og:image', DEFAULT_IMAGE)
+    setMeta('property', 'og:locale', 'fr_FR')
+    if (canonical) setMeta('property', 'og:url', canonical)
 
-    Object.entries(ogMetas).forEach(([property, content]) => {
-      let tag = document.querySelector(`meta[property="${property}"]`)
-      if (!tag) {
-        tag = document.createElement('meta')
-        tag.setAttribute('property', property)
-        document.head.appendChild(tag)
-      }
-      tag.setAttribute('content', content)
-    })
+    setMeta('name', 'twitter:card', 'summary_large_image')
+    setMeta('name', 'twitter:title', fullTitle)
+    setMeta('name', 'twitter:description', description || '')
+    setMeta('name', 'twitter:image', DEFAULT_IMAGE)
 
-    // Twitter card
-    const twitterMetas = {
-      'twitter:card':        'summary_large_image',
-      'twitter:title':       fullTitle,
-      'twitter:description': description || '',
+    // JSON-LD spécifique à la page (remplacé à chaque navigation)
+    document.querySelectorAll('script[data-page-ld]').forEach((n) => n.remove())
+    if (ldKey) {
+      const items = Array.isArray(JSON.parse(ldKey)) ? JSON.parse(ldKey) : [JSON.parse(ldKey)]
+      items.forEach((item) => {
+        const s = document.createElement('script')
+        s.type = 'application/ld+json'
+        s.setAttribute('data-page-ld', '')
+        s.textContent = JSON.stringify({ '@context': 'https://schema.org', ...item })
+        document.head.appendChild(s)
+      })
     }
-    Object.entries(twitterMetas).forEach(([name, content]) => {
-      let tag = document.querySelector(`meta[name="${name}"]`)
-      if (!tag) {
-        tag = document.createElement('meta')
-        tag.setAttribute('name', name)
-        document.head.appendChild(tag)
-      }
-      tag.setAttribute('content', content)
-    })
-  }, [title, description, canonical])
+    return () => document.querySelectorAll('script[data-page-ld]').forEach((n) => n.remove())
+  }, [title, description, canonical, noindex, ldKey])
 }
+
+export const breadcrumb = (items) => ({
+  '@type': 'BreadcrumbList',
+  itemListElement: items.map((it, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    name: it.name,
+    item: `${BASE}${it.path}`,
+  })),
+})
+
+export const faqLd = (faqs) => ({
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a },
+  })),
+})
+
+export const serviceLd = ({ name, description, path, price, city = 'Courbevoie' }) => ({
+  '@type': 'Service',
+  name,
+  description,
+  url: `${BASE}${path}`,
+  provider: { '@type': 'LocalBusiness', '@id': `${BASE}/#business`, name: 'Klin Studio' },
+  areaServed: { '@type': 'City', name: city },
+  ...(price
+    ? { offers: { '@type': 'Offer', priceCurrency: 'EUR', price: String(price), url: `${BASE}${path}` } }
+    : {}),
+})

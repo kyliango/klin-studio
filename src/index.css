@@ -10,8 +10,27 @@
     scroll-behavior: smooth;
   }
   body {
-    @apply bg-black text-white font-sans antialiased;
+    @apply bg-black text-ink font-sans antialiased;
     overflow-x: hidden;
+    font-size: 17px;
+    line-height: 1.6;
+  }
+  h1, h2, h3, h4 {
+    font-family: 'Lexend', system-ui, sans-serif;
+    letter-spacing: -0.02em;
+  }
+  :focus-visible {
+    outline: 2px solid #3AAAFF;
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
   }
   ::-webkit-scrollbar {
     width: 5px;
@@ -25,6 +44,21 @@
   }
   ::-webkit-scrollbar-thumb:hover {
     background: #1E90FF;
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 min-h-[48px] px-7 rounded-xl font-display font-semibold text-[15px] cursor-pointer transition-all duration-200;
+  }
+  .btn-primary {
+    @apply bg-blue-dark text-white hover:bg-blue hover:-translate-y-0.5 hover:shadow-xl hover:shadow-blue/30;
+  }
+  .btn-ghost {
+    @apply glass text-ink hover:bg-white/10;
+  }
+  .eyebrow {
+    @apply inline-flex items-center gap-2 text-blue-light text-xs font-semibold tracking-widest uppercase;
   }
 }
 

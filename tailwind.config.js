@@ -7,7 +7,9 @@ export default {
         black:    '#080808',
         surface:  '#111111',
         'surface-2': '#181818',
-        border:   'rgba(255,255,255,0.07)',
+        border:   'rgba(255,255,255,0.10)',
+        ink: { DEFAULT: '#F4F7FB', soft: 'rgba(244,247,251,0.78)', mute: 'rgba(244,247,251,0.62)' },
+        good: '#22C55E',
         blue: {
           DEFAULT: '#1E90FF',
           light:   '#3AAAFF',
@@ -16,7 +18,8 @@ export default {
         },
       },
       fontFamily: {
-        sans: ['Inter', 'system-ui', 'sans-serif'],
+        sans: ['"Source Sans 3"', 'system-ui', 'sans-serif'],
+        display: ['Lexend', 'system-ui', 'sans-serif'],
       },
       backgroundImage: {
         'grid-pattern':

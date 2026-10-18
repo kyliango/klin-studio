@@ -1,188 +1,78 @@
-import { useRef } from 'react'
-import { motion, useInView } from 'framer-motion'
+import Section from './Section'
+import { SITE } from '../data/site'
+import { IconStar, IconPin, IconShield, IconCheck, IconWhatsApp, IconInstagram, IconTikTok } from './Icons'
 
-const perks = [
-  {
-    title: 'On se déplace chez vous',
-    desc: 'Vous n\'avez rien à faire. On arrive avec le matériel, on repart quand c\'est propre.',
-  },
-  {
-    title: 'Injection-extraction',
-    desc: 'Une technique qui va chercher la saleté en profondeur — pas juste en surface.',
-  },
-  {
-    title: 'Produits adaptés aux textiles',
-    desc: 'Des formules professionnelles qui nettoient sans abîmer les fibres.',
-  },
-  {
-    title: 'Réservation en ligne',
-    desc: 'Choisissez votre créneau sur Calendly, on confirme rapidement.',
-  },
+const reviews = [
+  { name: 'Marouane Salami', badge: 'Local Guide', text: "Un vrai travail d'orfèvre ! Le résultat est tout simplement bluffant. Chaque recoin, les plastiques, les moquettes, les sièges... tout a été traité." },
+  { name: 'Rachid Hbz', text: "Ma voiture était dans un état déplorable et je l'ai retrouvée comme « neuve » ! Je recommande et referai appel à ses services." },
+  { name: 'Kurtis Gadike', text: "Excellent travail ! Il a su se déplacer et surpasser mes attentes dans un laps de temps réduit et pour un coût réduit !" },
+  { name: 'Souleyman', text: "Super expérience ! L'équipe est arrivée à l'heure, très sympa, et surtout hyper efficace." },
+  { name: 'Emmanuel Kpatinde', text: 'Je suis complètement satisfait, travail très pro.' },
 ]
 
-function MockupScreen({ src, platform, handle, followers, href, alt }) {
-  return (
-    <motion.div
-      whileHover={{ y: -5 }}
-      transition={{ duration: 0.25 }}
-      className="relative rounded-2xl overflow-hidden border border-white/8 shadow-2xl shadow-black/60 bg-surface-2"
-      style={{ width: 210 }}
-    >
-      {/* Platform label */}
-      <div className="absolute top-3 left-3 z-10 glass rounded-full px-2.5 py-1">
-        <span className="text-[10px] font-semibold text-white/50 tracking-widest uppercase">{platform}</span>
-      </div>
+const perks = [
+  { icon: IconPin, title: 'On vient chez vous', desc: "Vous n'avez rien à faire : on arrive avec le matériel et on repart quand c'est propre." },
+  { icon: IconCheck, title: 'Injection-extraction', desc: 'La saleté est extraite en profondeur, pas juste masquée en surface.' },
+  { icon: IconShield, title: 'Produits adaptés', desc: 'Des formules professionnelles qui nettoient sans abîmer les fibres.' },
+  { icon: IconWhatsApp, title: 'Réservation par WhatsApp', desc: 'Un message, un tarif confirmé et un créneau sous 48h. Paiement après le travail.' },
+]
 
-      <img
-        src={src}
-        alt={alt}
-        className="w-full h-auto object-cover object-top"
-        style={{ maxHeight: 320 }}
-      />
-
-      <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/90 to-transparent p-4">
-        <div className="flex items-center justify-between">
-          <div>
-            <div className="text-white text-sm font-semibold">{handle}</div>
-            <div className="text-white/35 text-xs">{followers} abonnés</div>
-          </div>
-          <a
-            href={href}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-[11px] font-semibold text-blue border border-blue/30 hover:border-blue px-2.5 py-1 rounded-full transition-colors"
-          >
-            Suivre
-          </a>
-        </div>
-      </div>
-    </motion.div>
-  )
-}
+const Stars = () => (
+  <div className="flex gap-0.5 text-yellow-400" aria-label="5 étoiles sur 5">
+    {Array.from({ length: 5 }).map((_, i) => <IconStar key={i} className="w-4 h-4" />)}
+  </div>
+)
 
 export default function SocialProof() {
-  const ref    = useRef(null)
-  const inView = useInView(ref, { once: true, margin: '-60px' })
-
   return (
-    <section ref={ref} className="py-28 relative">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6">
-
-        {/* Pourquoi nous */}
-        <motion.div
-          initial={{ opacity: 0, y: 22 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6 }}
-          className="mb-12"
-        >
-          <span className="inline-flex items-center gap-2 text-blue text-xs font-semibold tracking-widest uppercase mb-4">
-            <span className="w-5 h-px bg-blue" /> Notre approche
-          </span>
-          <h2 className="text-4xl sm:text-5xl font-black tracking-tight mb-3">
-            Comment on travaille.
-          </h2>
-        </motion.div>
-
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-24">
-          {perks.map((p, i) => (
-            <motion.div
-              key={p.title}
-              initial={{ opacity: 0, y: 28 }}
-              animate={inView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.5, delay: i * 0.1 }}
-              className="glass rounded-2xl p-5"
-            >
-              <div className="w-1.5 h-1.5 rounded-full bg-blue mb-4" />
-              <div className="text-sm font-semibold mb-2 leading-snug">{p.title}</div>
-              <p className="text-white/35 text-xs leading-relaxed">{p.desc}</p>
-            </motion.div>
+    <>
+      <Section tone="alt" num="04" eyebrow="Pourquoi nous" title="Pourquoi nous faire confiance.">
+        <ul className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+          {perks.map((p) => (
+            <li key={p.title} className="rounded-3xl bg-black border border-white/10 p-5 sm:p-7 flex sm:block gap-4">
+              <span className="w-12 h-12 flex-shrink-0 rounded-2xl bg-blue/15 flex items-center justify-center sm:mb-5"><p.icon className="w-6 h-6 text-blue-light" /></span>
+              <div>
+                <h3 className="font-display text-lg font-bold mb-1.5 sm:mb-2">{p.title}</h3>
+                <p className="text-ink-soft leading-relaxed">{p.desc}</p>
+              </div>
+            </li>
           ))}
-        </div>
+        </ul>
+      </Section>
 
-        {/* Réseaux sociaux */}
-        <motion.div
-          initial={{ opacity: 0, y: 22 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6, delay: 0.25 }}
-          className="mb-12"
-        >
-          <span className="inline-flex items-center gap-2 text-blue text-xs font-semibold tracking-widest uppercase mb-4">
-            <span className="w-5 h-px bg-blue" /> On est aussi là
-          </span>
-          <h2 className="text-3xl sm:text-4xl font-black tracking-tight">
-            Suivez Klin Studio<br />sur les réseaux.
-          </h2>
-        </motion.div>
+      <Section num="05" eyebrow="Avis Google" title="Ils nous ont fait confiance.">
+        <a href={SITE.googleMaps} target="_blank" rel="noopener noreferrer" className="inline-flex flex-wrap items-center gap-x-3 gap-y-1 mb-8 px-4 min-h-[48px] rounded-full bg-white/[0.06] border border-white/15 hover:bg-white/10 transition-colors">
+          <span className="font-display font-extrabold text-xl">4,9</span><Stars />
+          <span className="text-ink-soft text-sm">Voir tous les avis Google →</span>
+        </a>
+        <ul className="flex lg:grid lg:grid-cols-3 gap-4 overflow-x-auto lg:overflow-visible snap-x snap-mandatory scrollbar-hide -mx-4 px-4 lg:mx-0 lg:px-0 scroll-px-4 pb-2">
+          {reviews.slice(0, 5).map((r) => (
+            <li key={r.name} className="snap-center shrink-0 w-[85%] sm:w-[55%] md:w-[45%] lg:w-auto rounded-3xl bg-surface-2 border border-white/10 p-6 flex flex-col gap-4">
+              <Stars />
+              <p className="text-ink leading-relaxed flex-1">« {r.text} »</p>
+              <p className="text-sm"><span className="font-semibold">{r.name}</span>{r.badge && <span className="text-ink-mute"> · {r.badge}</span>}</p>
+            </li>
+          ))}
+        </ul>
+      </Section>
 
-        <div className="flex flex-col sm:flex-row items-center justify-start gap-10">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={inView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.6, delay: 0.35 }}
-          >
-            <MockupScreen
-              src="/medias/screen insta$.PNG"
-              platform="Instagram"
-              handle="@klinstudio.fr"
-              followers="27"
-              href="https://www.instagram.com/klinstudio.fr"
-              alt="Profil Instagram Klin Studio"
-            />
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={inView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.6, delay: 0.45 }}
-            style={{ marginTop: 40 }}
-          >
-            <MockupScreen
-              src="/medias/screen tiktok.PNG"
-              platform="TikTok"
-              handle="@klinstudio.fr"
-              followers="85"
-              href="https://www.tiktok.com/@klinstudio.fr"
-              alt="Profil TikTok Klin Studio"
-            />
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0, x: 20 }}
-            animate={inView ? { opacity: 1, x: 0 } : {}}
-            transition={{ duration: 0.6, delay: 0.55 }}
-            className="max-w-xs"
-          >
-            <p className="text-white/40 text-base leading-relaxed mb-6">
-              Des avant/après, des interventions en cours, des conseils entretien.
-              Tout ce qu'on fait, on le montre.
-            </p>
-            <div className="flex flex-col gap-3">
-              <a
-                href="https://www.instagram.com/klinstudio.fr"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-3 text-sm text-white/50 hover:text-white transition-colors"
-              >
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
-                </svg>
-                Instagram — @klinstudio.fr
-              </a>
-              <a
-                href="https://www.tiktok.com/@klinstudio.fr"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-3 text-sm text-white/50 hover:text-white transition-colors"
-              >
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.27 6.27 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.18 8.18 0 004.79 1.53V6.76a4.85 4.85 0 01-1.02-.07z"/>
-                </svg>
-                TikTok — @klinstudio.fr
-              </a>
+      <section className="bg-surface py-14 sm:py-20">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col md:flex-row md:items-center gap-8 md:gap-12">
+          <div className="flex gap-4 flex-shrink-0">
+            {[['social-insta', 'Profil Instagram Klin Studio'], ['social-tiktok', 'Profil TikTok Klin Studio']].map(([n, alt]) => (
+              <img key={n} src={`/medias/opt/${n}.jpg`} alt={alt} loading="lazy" width="420" height="912" className="w-[42vw] max-w-[170px] h-auto rounded-2xl border border-white/10 object-cover object-top" />
+            ))}
+          </div>
+          <div>
+            <h2 className="font-display text-3xl sm:text-4xl font-extrabold mb-3">Suivez nos avant / après.</h2>
+            <p className="text-ink-soft text-lg mb-6 max-w-md">Interventions en cours, résultats et conseils d'entretien : tout ce qu'on fait, on le montre.</p>
+            <div className="flex flex-col sm:flex-row gap-3">
+              <a href={SITE.instagram} target="_blank" rel="noopener noreferrer" className="btn btn-ghost"><IconInstagram className="w-5 h-5" /> Instagram</a>
+              <a href={SITE.tiktok} target="_blank" rel="noopener noreferrer" className="btn btn-ghost"><IconTikTok className="w-5 h-5" /> TikTok</a>
             </div>
-          </motion.div>
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
+    </>
   )
 }

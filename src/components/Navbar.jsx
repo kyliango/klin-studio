@@ -1,169 +1,111 @@
 import { useState, useEffect } from 'react'
 import { Link, useLocation } from 'react-router-dom'
-import { motion, AnimatePresence } from 'framer-motion'
+import { SITE, wa } from '../data/site'
+import { IconPhone, IconWhatsApp } from './Icons'
 
 const links = [
   { label: 'Accueil',      to: '/' },
   { label: 'Prestations',  to: '/prestations' },
+  { label: 'Auto',         to: '/auto' },
+  { label: 'Canapé & matelas', to: '/textile' },
   { label: 'Réalisations', to: '/realisations' },
   { label: 'Contact',      to: '/contact' },
 ]
 
 export default function Navbar() {
-  const [scrolled, setScrolled]   = useState(false)
-  const [menuOpen, setMenuOpen]   = useState(false)
-  const { pathname }              = useLocation()
+  const [scrolled, setScrolled] = useState(false)
+  const [menuOpen, setMenuOpen] = useState(false)
+  const { pathname } = useLocation()
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 40)
+    const onScroll = () => setScrolled(window.scrollY > 24)
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
-  // Close menu on route change
   useEffect(() => { setMenuOpen(false) }, [pathname])
+
+  useEffect(() => {
+    document.body.style.overflow = menuOpen ? 'hidden' : ''
+    return () => { document.body.style.overflow = '' }
+  }, [menuOpen])
 
   return (
     <>
-      <motion.nav
-        initial={{ y: -80, opacity: 0 }}
-        animate={{ y: 0,  opacity: 1 }}
-        transition={{ duration: 0.6, ease: 'easeOut' }}
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-          scrolled
-            ? 'bg-black/90 backdrop-blur-xl border-b border-white/5 py-3'
-            : 'bg-transparent py-5'
+      <header
+        className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 ${
+          scrolled || menuOpen ? 'bg-black/90 backdrop-blur-xl border-b border-white/10 py-2.5' : 'bg-transparent py-4'
         }`}
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 flex items-center justify-between">
-          {/* Logo */}
-          <Link to="/" className="flex items-center gap-3 group">
-            <div className="relative">
-              <img
-                src="/medias/Logo Klin studio.png"
-                alt="Klin Studio"
-                className="h-10 w-10 rounded-full object-cover ring-1 ring-white/10 group-hover:ring-blue/50 transition-all duration-300"
-              />
-              <span className="absolute -bottom-0.5 -right-0.5 w-3 h-3 bg-blue rounded-full border-2 border-black animate-pulse-slow" />
-            </div>
-            <span className="font-bold text-sm tracking-widest uppercase text-white/90 group-hover:text-white transition-colors">
-              Klin Studio
-            </span>
+        <nav aria-label="Navigation principale" className="max-w-7xl mx-auto px-4 sm:px-6 flex items-center justify-between gap-6">
+          <Link to="/" className="flex items-center gap-3" aria-label="Klin Studio, accueil">
+            <img src={SITE.logo} alt="" width="40" height="40" className="h-10 w-10 rounded-full object-cover ring-1 ring-white/15" />
+            <span className="font-display font-bold text-sm tracking-[0.18em] uppercase">Klin Studio</span>
           </Link>
 
-          {/* Desktop nav */}
-          <div className="hidden md:flex items-center gap-8">
+          <ul className="hidden lg:flex items-center gap-7">
             {links.map(({ label, to }) => (
-              <Link
-                key={to}
-                to={to}
-                className={`text-sm font-medium tracking-wide transition-colors duration-200 relative ${
-                  pathname === to ? 'text-white' : 'text-white/50 hover:text-white/90'
-                }`}
-              >
-                {label}
-                {pathname === to && (
-                  <motion.span
-                    layoutId="nav-underline"
-                    className="absolute -bottom-1 left-0 right-0 h-px bg-blue"
-                  />
-                )}
-              </Link>
-            ))}
-          </div>
-
-          {/* Desktop CTA */}
-          <div className="hidden md:flex items-center gap-4">
-            <a
-              href="tel:0756852758"
-              className="text-xs text-white/40 hover:text-white/70 transition-colors font-medium tracking-wide"
-            >
-              07 56 85 27 58
-            </a>
-            <a
-              href="https://calendly.com/contact-klinstudio-fr"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="relative inline-flex items-center gap-2 px-5 py-2.5 bg-blue hover:bg-blue-light text-white text-sm font-semibold rounded-lg transition-all duration-200 hover:shadow-lg hover:shadow-blue/30 hover:-translate-y-0.5"
-            >
-              <span className="w-1.5 h-1.5 rounded-full bg-white/80 animate-pulse" />
-              Prendre RDV
-            </a>
-          </div>
-
-          {/* Hamburger */}
-          <button
-            onClick={() => setMenuOpen(!menuOpen)}
-            className="md:hidden flex flex-col gap-1.5 p-2 rounded-lg hover:bg-white/5 transition-colors"
-            aria-label="Menu"
-          >
-            <motion.span
-              animate={{ rotate: menuOpen ? 45 : 0, y: menuOpen ? 8 : 0 }}
-              className="block w-6 h-px bg-white origin-center"
-            />
-            <motion.span
-              animate={{ opacity: menuOpen ? 0 : 1, x: menuOpen ? 10 : 0 }}
-              className="block w-6 h-px bg-white"
-            />
-            <motion.span
-              animate={{ rotate: menuOpen ? -45 : 0, y: menuOpen ? -8 : 0 }}
-              className="block w-6 h-px bg-white origin-center"
-            />
-          </button>
-        </div>
-      </motion.nav>
-
-      {/* Mobile menu */}
-      <AnimatePresence>
-        {menuOpen && (
-          <motion.div
-            initial={{ opacity: 0, y: -20 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -20 }}
-            transition={{ duration: 0.25 }}
-            className="fixed inset-0 z-40 bg-black/98 backdrop-blur-xl flex flex-col items-center justify-center gap-8 md:hidden"
-          >
-            {links.map(({ label, to }, i) => (
-              <motion.div
-                key={to}
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: i * 0.08 }}
-              >
+              <li key={to}>
                 <Link
                   to={to}
-                  className={`text-3xl font-bold tracking-tight ${
-                    pathname === to ? 'text-blue' : 'text-white/80 hover:text-white'
-                  } transition-colors`}
+                  aria-current={pathname === to ? 'page' : undefined}
+                  className={`text-[15px] font-medium transition-colors py-2 border-b-2 ${
+                    pathname === to ? 'text-white border-blue' : 'text-ink-soft border-transparent hover:text-white'
+                  }`}
                 >
                   {label}
                 </Link>
-              </motion.div>
+              </li>
             ))}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.35 }}
-              className="flex flex-col items-center gap-4 mt-4"
-            >
-              <a
-                href="https://calendly.com/contact-klinstudio-fr"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="px-8 py-3 bg-blue text-white font-semibold rounded-lg text-lg"
-              >
-                Réserver en ligne
-              </a>
-              <a
-                href="tel:0756852758"
-                className="text-white/40 text-sm tracking-widest"
-              >
-                07 56 85 27 58
-              </a>
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+          </ul>
+
+          <div className="hidden md:flex items-center gap-3">
+            <a href={SITE.phoneHref} className="hidden xl:inline-flex items-center gap-2 text-sm font-semibold text-ink-soft hover:text-white transition-colors">
+              <IconPhone className="w-4 h-4 text-blue-light" /> {SITE.phone}
+            </a>
+            <a href={wa('Bonjour Klin Studio, je souhaite un devis. Quelles sont vos disponibilités ?')} target="_blank" rel="noopener noreferrer" className="btn !min-h-[44px] !px-5 bg-[#25D366] text-black hover:bg-[#2fe474]">
+              <IconWhatsApp className="w-5 h-5" /> Devis gratuit
+            </a>
+          </div>
+
+          <button
+            type="button"
+            onClick={() => setMenuOpen((o) => !o)}
+            aria-expanded={menuOpen}
+            aria-controls="mobile-menu"
+            aria-label={menuOpen ? 'Fermer le menu' : 'Ouvrir le menu'}
+            className="lg:hidden md:ml-2 w-11 h-11 flex flex-col items-center justify-center gap-1.5 rounded-lg hover:bg-white/10 transition-colors cursor-pointer"
+          >
+            <span className={`block w-6 h-0.5 bg-white transition-transform ${menuOpen ? 'translate-y-2 rotate-45' : ''}`} />
+            <span className={`block w-6 h-0.5 bg-white transition-opacity ${menuOpen ? 'opacity-0' : ''}`} />
+            <span className={`block w-6 h-0.5 bg-white transition-transform ${menuOpen ? '-translate-y-2 -rotate-45' : ''}`} />
+          </button>
+        </nav>
+      </header>
+
+      {menuOpen && (
+        <div id="mobile-menu" className="fixed inset-0 z-40 bg-black pt-24 px-6 pb-28 flex flex-col overflow-y-auto lg:hidden">
+          <ul className="flex flex-col">
+            {links.map(({ label, to }) => (
+              <li key={to} className="border-b border-white/10">
+                <Link
+                  to={to}
+                  aria-current={pathname === to ? 'page' : undefined}
+                  className={`flex items-center min-h-[56px] font-display text-2xl font-semibold ${pathname === to ? 'text-blue-light' : 'text-white'}`}
+                >
+                  {label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <a href={wa('Bonjour Klin Studio, je souhaite un devis. Quelles sont vos disponibilités ?')} target="_blank" rel="noopener noreferrer" className="btn mt-8 !min-h-[56px] text-lg bg-[#25D366] text-black">
+            <IconWhatsApp className="w-6 h-6" /> Devis sur WhatsApp
+          </a>
+          <a href={SITE.phoneHref} className="btn btn-ghost mt-3 !min-h-[56px] text-lg">
+            <IconPhone className="w-5 h-5" /> {SITE.phone}
+          </a>
+        </div>
+      )}
     </>
   )
 }
