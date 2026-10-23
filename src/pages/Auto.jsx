@@ -18,9 +18,9 @@ const included = [
 
 export default function Auto() {
   useSEO({
-    title: 'Nettoyage intérieur voiture à domicile, dès 75€ | Klin Studio',
+    title: 'Nettoyage intérieur voiture à domicile, dès 90€ | Klin Studio',
     description:
-      "Nettoyage intérieur auto à domicile à Courbevoie et en Île-de-France : aspiration, sièges shampouinés, vitres sans trace. Dès 75€, paiement après le travail.",
+      "Nettoyage intérieur auto à domicile à Courbevoie et en Île-de-France : aspiration, sièges shampouinés, vitres sans trace. Dès 90€, paiement après le travail.",
     canonical: 'https://www.klinstudio.fr/auto',
     jsonLd: [faqLd(AUTO_FAQS), breadcrumb([{ name: 'Accueil', path: '/' }, { name: 'Nettoyage auto', path: '/auto' }])],
   })

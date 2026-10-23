@@ -7,7 +7,7 @@ const OPTIONS = {
     label: 'Voiture',
     title: 'Quelle formule ?',
     items: [
-      { id: 'ess', label: 'Essentielle · 2h', price: 75, text: 'un nettoyage intérieur auto, formule Essentielle' },
+      { id: 'ess', label: 'Essentielle · 2h', price: 90, text: 'un nettoyage intérieur auto, formule Essentielle' },
       { id: 'prem', label: 'Premium · 3h', price: 120, text: 'un nettoyage intérieur auto, formule Premium' },
     ],
     extra: { label: '4×4, SUV ou 7 places', price: 15 },

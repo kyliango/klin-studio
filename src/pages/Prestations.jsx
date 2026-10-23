@@ -12,7 +12,7 @@ export default function Prestations() {
   useSEO({
     title: 'Tarifs nettoyage auto, canapé & matelas à domicile | Klin Studio',
     description:
-      'Toutes les formules Klin Studio : Auto Essentielle 75€, Auto Premium 120€, canapé dès 40€, matelas dès 30€. Tarifs fixes, intervention à domicile en Île-de-France.',
+      'Toutes les formules Klin Studio : Auto Essentielle 90€, Auto Premium 120€, canapé dès 40€, matelas dès 30€. Tarifs fixes, intervention à domicile en Île-de-France.',
     canonical: 'https://www.klinstudio.fr/prestations',
     jsonLd: breadcrumb([{ name: 'Accueil', path: '/' }, { name: 'Prestations', path: '/prestations' }]),
   })

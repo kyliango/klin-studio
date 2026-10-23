@@ -22,7 +22,7 @@ export const CITIES = [
 export const FAQS = [
   {
     q: 'Combien coûte un nettoyage intérieur auto à domicile à Courbevoie ?',
-    a: "La formule Essentielle est à 75€ (environ 2h) et la formule Premium, avec shampouinage des sièges par injection-extraction, est à 120€ (environ 3h). Un supplément de 15€ s'applique pour les 4×4, SUV et 7 places. Le règlement se fait sur place, après l'intervention.",
+    a: "La formule Essentielle est à 90€ (environ 2h) et la formule Premium, avec shampouinage des sièges par injection-extraction, est à 120€ (environ 3h). Un supplément de 15€ s'applique pour les 4×4, SUV et 7 places. Le règlement se fait sur place, après l'intervention.",
   },
   {
     q: "Comment fonctionne l'injection-extraction ?",

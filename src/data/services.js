@@ -3,12 +3,12 @@ import { IconCar, IconSofa, IconBed, IconBuilding } from '../components/Icons'
 /** Source unique des prestations : accueil, page Prestations, devis WhatsApp. */
 export const SERVICES = [
   {
-    id: 'auto-essentielle', group: 'auto', icon: IconCar, title: 'Auto Essentielle', price: '75€', from: 75, duration: '2h',
+    id: 'auto-essentielle', group: 'auto', icon: IconCar, title: 'Auto Essentielle', price: '90€', from: 90, duration: '2h',
     desc: 'Pour un véhicule entretenu : habitacle propre, frais et protégé.',
     features: ['Aspiration habitacle et coffre', 'Plastiques dégraissés, anti-UV et antistatique', 'Vitres intérieures et rétroviseurs sans trace', "Parfum d'habitacle"],
     note: '+15€ pour 4×4, SUV ou 7 places',
     link: '/nettoyage-auto-domicile-courbevoie',
-    msg: "la formule Auto Essentielle (75€)",
+    msg: "la formule Auto Essentielle (90€)",
   },
   {
     id: 'auto-premium', group: 'auto', icon: IconCar, title: 'Auto Premium', price: '120€', from: 120, duration: '3h', featured: true,

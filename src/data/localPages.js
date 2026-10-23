@@ -10,12 +10,12 @@ const others = (k) => Object.entries(links).filter(([key]) => key !== k).map(([,
 
 export const AUTO = {
   path: '/nettoyage-auto-domicile-courbevoie',
-  seoTitle: 'Nettoyage intérieur voiture à domicile Courbevoie dès 75€ | Klin Studio',
-  description: 'Nettoyage intérieur auto à domicile à Courbevoie, Neuilly, Levallois et Puteaux. Aspiration, sièges shampouinés, vitres sans trace. Dès 75€, paiement après le travail.',
+  seoTitle: 'Nettoyage intérieur voiture à domicile Courbevoie dès 90€ | Klin Studio',
+  description: 'Nettoyage intérieur auto à domicile à Courbevoie, Neuilly, Levallois et Puteaux. Aspiration, sièges shampouinés, vitres sans trace. Dès 90€, paiement après le travail.',
   eyebrow: 'Nettoyage auto · Courbevoie',
   h1: 'Nettoyage intérieur voiture à domicile',
   h1Accent: 'à Courbevoie',
-  priceFrom: 75,
+  priceFrom: 90,
   intro: "Klin Studio vient chez vous ou sur votre lieu de travail à Courbevoie, Neuilly, Levallois et Puteaux avec tout le matériel. Plus besoin d'aller en garage : vous retrouvez un habitacle propre, sans odeur, en 2 à 3 heures.",
   sections: [{
     title: 'Pourquoi faire nettoyer son auto à Courbevoie ?',
@@ -35,14 +35,14 @@ export const AUTO = {
   ],
   priceTitle: 'Tarifs du nettoyage auto à Courbevoie',
   prices: [
-    { label: 'Formule Essentielle (environ 2h)', price: '75€' },
+    { label: 'Formule Essentielle (environ 2h)', price: '90€' },
     { label: 'Formule Premium avec shampouinage (environ 3h)', price: '120€' },
     { label: 'Supplément 4×4 / SUV / 7 places', price: '+15€' },
   ],
   priceNote: "Paiement sur place après l'intervention, aucun acompte. Prévoir une prise électrique standard à moins de 40 m du véhicule.",
   zone: `Nous intervenons à ${ZONE_HDS} et sur demande dans toute l'Île-de-France.`,
   faqs: [
-    { q: 'Combien coûte le nettoyage intérieur d\'une voiture à Courbevoie ?', a: "75€ pour la formule Essentielle (environ 2h) et 120€ pour la formule Premium avec shampouinage des sièges et tapis (environ 3h). +15€ pour un 4×4, SUV ou 7 places. Paiement après l'intervention." },
+    { q: 'Combien coûte le nettoyage intérieur d\'une voiture à Courbevoie ?', a: "90€ pour la formule Essentielle (environ 2h) et 120€ pour la formule Premium avec shampouinage des sièges et tapis (environ 3h). +15€ pour un 4×4, SUV ou 7 places. Paiement après l'intervention." },
     { q: 'Puis-je réutiliser ma voiture tout de suite ?', a: "Oui après la formule Essentielle. Après la formule Premium, comptez 2 à 4h de séchage pour les sièges." },
     { q: 'Où intervenez-vous ?', a: "À votre domicile, sur votre lieu de travail ou sur un parking, tant qu'une prise électrique est accessible à moins de 40 m." },
   ],
