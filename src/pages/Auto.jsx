@@ -6,6 +6,7 @@ import Section from '../components/Section'
 import { ServiceCard, TravelBar } from '../components/Services'
 import Quote from '../components/Quote'
 import FAQ from '../components/FAQ'
+import { ReelCard } from '../components/Reels'
 import CTASection from '../components/CTASection'
 import { IconCheck } from '../components/Icons'
 
@@ -15,6 +16,8 @@ const included = [
   ['Sièges (Premium)', 'Injection-extraction : taches, auréoles et odeurs extraites des fibres.'],
   ['Vitres', 'Intérieur et rétroviseurs sans trace.'],
 ]
+
+const RESULTS = ['reel-auto', 'auto-2', 'auto-3', 'auto-4']
 
 export default function Auto() {
   useSEO({
@@ -49,7 +52,15 @@ export default function Auto() {
           ))}
         </div>
       </Section>
-      <Section tone="blue" num="03" eyebrow="Votre prix" title="Obtenez votre créneau.">
+      <Section tone="alt" num="03" eyebrow="Le résultat" title="Des intérieurs impeccables.">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-6 max-w-5xl">
+          {RESULTS.map((name, i) => <ReelCard key={name} name={name} n={i + 1} />)}
+        </div>
+        <p className="mt-8 text-ink-soft text-lg leading-relaxed max-w-xl">
+          Résultats réels après une intervention Klin Studio : sièges, plastiques et vitres propres jusque dans les moindres détails, sans quitter votre domicile.
+        </p>
+      </Section>
+      <Section tone="blue" num="04" eyebrow="Votre prix" title="Obtenez votre créneau.">
         <div className="max-w-xl"><Quote initial="auto" /></div>
       </Section>
       <FAQ items={AUTO_FAQS} title="Questions sur le nettoyage auto." />
