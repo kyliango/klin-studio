@@ -8,7 +8,7 @@ export const SITE = {
   instagram: 'https://www.instagram.com/klinstudio.fr',
   tiktok: 'https://www.tiktok.com/@klinstudio.fr',
   googleMaps: 'https://www.google.com/maps/place/Klin+Studio+-+Nettoyage+textile+et+voiture/@48.8932297,2.2513004,20.32z/data=!4m6!3m5!1s0x203eeb03d12ac33d:0x1f6af21227872ea!8m2!3d48.8931779!4d2.2514991!16s%2Fg%2F11n3z1fnvh',
-  logo: '/medias/Logo Klin studio.png',
+  logo: '/medias/Logo Klin studio.png?v=2',
 }
 
 /** Lien WhatsApp avec message pré-rempli. */
