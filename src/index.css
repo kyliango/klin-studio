@@ -531,3 +531,8 @@ header .in-menu { display: none; }
   .hero .compare figcaption { padding: 30px 16px 12px; }
   .hero .compare span { padding-top: 110px; }
 }
+
+/* Curseur avant/après : la photo reçoit le geste, le champ reste pour le clavier */
+.compare { touch-action: pan-y; cursor: ew-resize; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.compare img { pointer-events: none; }
+.compare input { pointer-events: none; }

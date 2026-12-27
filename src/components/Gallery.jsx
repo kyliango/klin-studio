@@ -41,8 +41,23 @@ export function Compare({ auto = false }) {
     frame = requestAnimationFrame(move)
     return () => cancelAnimationFrame(frame)
   }, [auto, touched])
+  // Le doigt ou la souris pilote le curseur depuis n'importe quel point de la photo.
+  const drag = (e) => {
+    const box = e.currentTarget.getBoundingClientRect()
+    setX(Math.min(100, Math.max(0, ((e.clientX - box.left) / box.width) * 100)))
+  }
   return (
-    <figure className="compare">
+    <figure
+      className="compare"
+      onPointerDown={(e) => {
+        setTouched(true)
+        e.currentTarget.setPointerCapture(e.pointerId)
+        drag(e)
+      }}
+      onPointerMove={(e) => {
+        if (e.currentTarget.hasPointerCapture(e.pointerId)) drag(e)
+      }}
+    >
       <Photo i={7} hero={auto} />
       <Photo
         i={8}
@@ -55,7 +70,6 @@ export function Compare({ auto = false }) {
         min="0"
         max="100"
         value={x}
-        onPointerDown={() => setTouched(true)}
         onChange={(e) => {
           setTouched(true)
           setX(+e.target.value)
