@@ -2,7 +2,7 @@ import { SITE } from '../data/site'
 import { IconStar } from './Icons'
 
 const items = [
-  { big: '4,9/5', small: 'Note Google', href: SITE.googleMaps, stars: true },
+  { big: '5/5', small: 'Note Google', href: SITE.googleMaps, stars: true },
   { big: '48h', small: 'Délai d\'intervention' },
   { big: '7j/7', small: '8h – 20h' },
   { big: '0€', small: 'Acompte demandé' },

@@ -42,7 +42,7 @@ export default function SocialProof() {
 
       <Section num="05" eyebrow="Avis Google" title="Ils nous ont fait confiance.">
         <a href={SITE.googleMaps} target="_blank" rel="noopener noreferrer" className="inline-flex flex-wrap items-center gap-x-3 gap-y-1 mb-8 px-4 min-h-[48px] rounded-full bg-white/[0.06] border border-white/15 hover:bg-white/10 transition-colors">
-          <span className="font-display font-extrabold text-xl">4,9</span><Stars />
+          <span className="font-display font-extrabold text-xl">5</span><Stars />
           <span className="text-ink-soft text-sm">Voir tous les avis Google →</span>
         </a>
         <ul className="flex lg:grid lg:grid-cols-3 gap-4 overflow-x-auto lg:overflow-visible snap-x snap-mandatory scrollbar-hide -mx-4 px-4 lg:mx-0 lg:px-0 scroll-px-4 pb-2">

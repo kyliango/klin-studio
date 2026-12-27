@@ -1,7 +1,8 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 
-export default defineConfig({
+export default defineConfig(({ isPreview, isSsrBuild }) => ({
   plugins: [react()],
-  publicDir: 'public',
-})
+  appType: isPreview ? 'mpa' : 'spa',
+  build: { copyPublicDir: !isSsrBuild },
+}))

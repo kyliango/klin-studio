@@ -31,3 +31,7 @@ script.js
 .cache/
 *.tsbuildinfo
 .vercel
+
+médias/
+médias/
+graphify-out/

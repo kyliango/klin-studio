@@ -22,7 +22,7 @@ export const SERVICES = [
     id: 'canape', group: 'textile', icon: IconSofa, title: 'Canapé & textile', price: 'Dès 40€', from: 40, duration: '45 min',
     desc: 'Taches, odeurs, acariens : on rénove vos canapés et fauteuils.',
     features: ['Fauteuil 40€ · Canapé 2 places 60€', 'Canapé 3 places 80€', "Canapé d'angle 110€", 'Panoramique / en U 140€'],
-    note: 'Chaises en tissu ~10€ pièce · séchage 12 à 24h',
+    note: 'Chaises en tissu ~10€ pièce · séchage 7 à 8h fenêtres ouvertes',
     link: '/nettoyage-canape-domicile-courbevoie',
     msg: 'un nettoyage de canapé',
   },
@@ -30,7 +30,7 @@ export const SERVICES = [
     id: 'matelas', group: 'textile', icon: IconBed, title: 'Matelas & tapis', price: 'Dès 30€', from: 30, duration: '45 min',
     desc: 'Désinfection en profondeur contre acariens et transpiration.',
     features: ['Tapis dès 30€', 'Matelas 90 cm 40€', 'Matelas 140 cm 60€', 'Matelas 160-200 cm 80€'],
-    note: "Séchage 24h avant d'utiliser le matelas",
+    note: "Séchage 10h max avant d'utiliser le matelas",
     link: '/nettoyage-matelas-domicile-courbevoie',
     msg: 'un nettoyage de matelas',
   },
@@ -62,7 +62,7 @@ export const AUTO_FAQS = [
 
 export const TEXTILE_FAQS = [
   { q: 'Pourquoi faire nettoyer son canapé par un professionnel ?', a: "L'injection-extraction va chercher la saleté, les acariens et les odeurs en profondeur, là où l'aspirateur ne va pas. Le résultat n'a rien à voir avec un nettoyage en surface." },
-  { q: 'Combien de temps pour que le canapé soit sec ?', a: "Entre 12 et 24h selon l'épaisseur du tissu et la température de la pièce. Aérez bien après l'intervention." },
+  { q: 'Combien de temps pour que le canapé soit sec ?', a: "Comptez 7 à 8h en laissant les fenêtres ouvertes." },
   { q: 'Vous venez à domicile avec le matériel ?', a: "Oui, on se déplace avec tout le matériel. Une prise électrique proche suffit. Votre canapé reste chez vous." },
   { q: 'Le nettoyage fonctionne sur tous les tissus ?', a: "On intervient sur tissu, velours, microfibre et similicuir. Pour le cuir véritable, contactez-nous d'abord pour vérifier la compatibilité." },
 ]

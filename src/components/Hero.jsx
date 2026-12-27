@@ -26,7 +26,7 @@ export default function Hero() {
             className="inline-flex items-center gap-2.5 mb-5 sm:mb-7 pl-3 pr-4 min-h-[44px] rounded-full bg-white/[0.07] border border-white/15 text-sm hover:bg-white/10 transition-colors"
           >
             <span className="flex gap-0.5 text-yellow-400">{Array.from({ length: 5 }).map((_, i) => <IconStar key={i} className="w-4 h-4" />)}</span>
-            <span className="font-semibold">4,9/5</span>
+            <span className="font-semibold">5/5</span>
             <span className="text-ink-mute">sur Google</span>
           </a>
 

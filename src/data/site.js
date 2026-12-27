@@ -26,7 +26,7 @@ export const FAQS = [
   },
   {
     q: "Comment fonctionne l'injection-extraction ?",
-    a: "La machine injecte une solution nettoyante dans les fibres (sièges, moquettes, canapés, matelas), puis la ré-aspire immédiatement avec la saleté, les acariens et les odeurs. C'est plus efficace qu'un shampouinage classique : les fibres sèchent plus vite et le résultat va en profondeur.",
+    a: "La machine injecte une solution nettoyante dans les fibres (sièges, canapés, matelas), puis la ré-aspire immédiatement avec la saleté, les acariens et les odeurs. C'est plus efficace qu'un shampouinage classique : les fibres sèchent plus vite et le résultat va en profondeur.",
   },
   {
     q: 'Dans quelles villes intervenez-vous ?',
@@ -41,8 +41,8 @@ export const FAQS = [
     a: "D'une prise électrique standard à moins de 40 mètres. On apporte tout le reste : machine, produits, aspirateur haute puissance. Vous n'avez rien à préparer.",
   },
   {
-    q: 'Combien de temps avant de réutiliser mon canapé ou mon matelas ?',
-    a: "Comptez 12 à 24h de séchage pour un canapé et 24h pour un matelas. Aérer la pièce après l'intervention accélère le séchage. Pour la voiture, les sièges sèchent en 2 à 4h après la formule Premium.",
+    q: 'Combien de temps avant de réutiliser mon canapé, mon matelas ou mon tapis ?',
+    a: "Comptez 7 à 8h de séchage pour un canapé, fenêtres ouvertes, 10h maximum pour un matelas et 2h maximum pour un tapis. Pour la voiture, les sièges sèchent en 2 à 4h après la formule Premium.",
   },
   {
     q: 'Comment réserver et quand je paie ?',
