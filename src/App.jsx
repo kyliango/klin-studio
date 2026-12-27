@@ -145,7 +145,7 @@ function Home({ page }) {
       <section className="split hero">
         <div>
           <a href={SITE.googleMaps} className="eyebrow">
-            ★★★★★ · 5/5 · 24 avis Google
+            ★★★★★ · 5/5 · 25 avis Google
           </a>
           <h1>
             Nettoyage de <em>canapé, matelas et tapis</em> à domicile à Paris et
@@ -181,7 +181,7 @@ function Home({ page }) {
         <a href="/prestations">Voir tous les prix →</a>
       </section>
       <section>
-        <a href={SITE.googleMaps}>★★★★★ 5/5 sur 24 avis Google ↗</a>
+        <a href={SITE.googleMaps}>★★★★★ 5/5 sur 25 avis Google ↗</a>
         <h2>Les mots de nos clients</h2>
         <div className="tiles">
           {reviews.filter((r) => !r.auto).slice(0, 6).map((r) => (
