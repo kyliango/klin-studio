@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { SITE, wa } from '../data/site'
 import { services, cities, zones } from '../data/catalog'
 import { IconPhone, IconWhatsApp } from './Icons'
@@ -32,9 +32,23 @@ function Links() {
 }
 export function Header() {
   const [open, setOpen] = useState(false)
+  const [away, setAway] = useState(false)
+  // Sur mobile, l'en-tête s'efface en descendant et revient dès qu'on remonte.
+  useEffect(() => {
+    let last = window.scrollY
+    const onScroll = () => {
+      const y = Math.max(0, window.scrollY)
+      if (Math.abs(y - last) < 6) return
+      setAway(y > last && y > 80)
+      last = y
+    }
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
   return (
     <>
       <header
+        className={away && !open ? 'away' : undefined}
         onKeyDown={(e) => {
           if (e.key === 'Escape') {
             setOpen(false)
